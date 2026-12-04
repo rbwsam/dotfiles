@@ -15,5 +15,10 @@
       }
     ]
   },
-  "outputStyle": "Concise"
+  "outputStyle": "Concise",
+  "idleCompaction": false,
+  "voice": {
+    "enabled": true,
+    "mode": "tap"
+  }
 }
