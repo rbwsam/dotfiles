@@ -25,6 +25,8 @@ alias compose='podman compose'
 alias up='yay -Syu'
 alias bat='bat -p'
 alias wip='git commit -a --allow-empty-message -m "" && git push'
+# New tmux session named after the current dir (. and : become _ because tmux targets split on them)
+t() { local n=${PWD##*/}; tmux new-session -s "${n//[.:]/_}" "$@"; }
 alias pasteclip='sleep 4 && xsel -b | xargs -0 -d "\n" xdotool type --delay 100 --file -'
 
 alias backup='brightnessctl s +10%'

@@ -17,6 +17,8 @@ alias compose='docker compose'
 alias up='sudo apt update && sudo apt upgrade'
 alias bat='batcat -p'
 alias wip='git commit -a --allow-empty-message -m "" && git push'
+# New tmux session named after the current dir (. and : become _ because tmux targets split on them)
+t() { local n=${PWD##*/}; tmux new-session -s "${n//[.:]/_}" "$@"; }
 
 export EDITOR="vim"
 export PS1="[\[\e[36m\]\u\[\e[m\]@\[\e[36m\]\h\[\e[m\] \[\e[33m\]\W\[\e[m\]]\\$ "
