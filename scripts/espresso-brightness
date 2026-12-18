@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+
+brightness=0x10
+
+case "${1:-}" in
+  max) exec ddcutil setvcp "$brightness" 100 ;;
+  min) exec ddcutil setvcp "$brightness" 0 ;;
+  up) exec ddcutil setvcp "$brightness" + 10 ;;
+  down) exec ddcutil setvcp "$brightness" - 10 ;;
+  "") exec ddcutil getvcp "$brightness" ;;
+  *)
+    echo "usage: ${0##*/} [max|min|up|down]" >&2
+    exit 2
+    ;;
+esac
