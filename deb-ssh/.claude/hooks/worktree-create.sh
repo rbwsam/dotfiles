@@ -36,7 +36,7 @@ fi
 dest="$HOME/worktrees/$rel/$name"
 mkdir -p "$(dirname "$dest")"
 
-git -C "$repo_root" worktree add -b "worktree-$name" "$dest" >&2
+git -C "$repo_root" worktree add -b "$name" "$dest" >&2
 
 # Copy gitignored files named in .worktreeinclude (gitignore-style globs).
 inc="$repo_root/.worktreeinclude"
