@@ -14,12 +14,6 @@ git clone https://github.com/rbwsam/dotfiles.git && cd dotfiles
 ./arch-i3/setup.sh
 ```
 
-On a laptop, save the undocked layout from i3 with no external monitor connected, so the panel comes back on after unplugging one:
-
-```bash
-autorandr --save laptop
-```
-
 ### Debian SSH (Server)
 
 ```bash
@@ -31,6 +25,7 @@ git clone https://github.com/rbwsam/dotfiles.git && cd dotfiles
 ```
 
 ## Guides
+
 
 ### Create an SSH key
 
@@ -45,3 +40,19 @@ cat ~/.ssh/id_ed25519.pub | pbcopy
 ```
 
 Add public key to GitHub: [https://github.com/settings/keys](https://github.com/settings/keys)
+
+### Manage screens with `autorandr`
+
+```bash
+# Internal laptop panel only
+xrandr --output eDP-1 --primary --auto
+autorandr --save internal
+
+# External monitor only
+xrandr --output DP-1 --primary --auto --output eDP-1 --off
+autorandr --save external
+
+# External above the laptop panel
+xrandr --output DP-1 --primary --auto --output eDP-1 --auto --below DP-1
+autorandr --save both
+```
