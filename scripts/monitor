@@ -4,7 +4,9 @@ import os
 import re
 import subprocess
 import sys
+import time
 from dataclasses import dataclass, field
+from pathlib import Path
 
 
 @dataclass
@@ -33,6 +35,14 @@ def read_outputs():
             name, status, *_ = line.split()
             outputs.append(Output(name, status == "connected"))
     return outputs
+
+
+def activate_x_vt():
+    # Xorg cannot set modes while another VT is active: xrandr fails with "Configure crtc 0 failed".
+    vt = subprocess.check_output(["xprop", "-root", "-notype", "XFree86_VT"], text=True).split()[-1]
+    if Path("/sys/class/tty/tty0/active").read_text().strip() != f"tty{vt}":
+        seat = ["org.freedesktop.login1", "/org/freedesktop/login1/seat/seat0", "org.freedesktop.login1.Seat"]
+        subprocess.run(["busctl", "call", *seat, "SwitchTo", "u", vt], check=True)
 
 
 def main():
@@ -66,7 +76,13 @@ def main():
             # Unplugged outputs stay allocated until turned off, leaving windows on a screen that is gone.
             args.append("--off")
 
-    subprocess.run(["xrandr", *args], check=True)
+    activate_x_vt()
+    # Xorg takes the display back some time after the VT switch returns; xrandr fails until then.
+    deadline = time.monotonic() + 5
+    while (result := subprocess.run(["xrandr", *args], stderr=subprocess.PIPE, text=True)).returncode:
+        if time.monotonic() > deadline:
+            sys.exit(result.stderr.strip())
+        time.sleep(0.1)
 
 
 if __name__ == "__main__":
