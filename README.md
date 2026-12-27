@@ -14,6 +14,12 @@ git clone https://github.com/rbwsam/dotfiles.git && cd dotfiles
 ./arch-i3/setup.sh
 ```
 
+On a laptop, save the undocked layout from i3 with no external monitor connected, so the panel comes back on after unplugging one:
+
+```bash
+autorandr --save laptop
+```
+
 ### Debian SSH (Server)
 
 ```bash
